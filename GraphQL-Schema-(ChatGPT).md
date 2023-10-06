@@ -1,51 +1,49 @@
 _Certainly, here's a simplified GraphQL schema for a YouTube clone that includes users, posts (videos), likes, and comments with an append-only approach:_
 
+type User {
+  id: ID!
+  username: String!
+  email: String!
+  posts: [Post]!
+  likedPosts: [ID]!
+  comments: [Comment]!
+}
 
-`type User {`
-  `id: ID!`
-  `username: String!`
-  `email: String!`
-  `posts: [Post]!`
-  `likedPosts: [ID]!`
-  `comments: [Comment]!`
-`}`
+type Post {
+  id: ID!
+  title: String!
+  description: String!
+  videoUrl: String!
+  author: User!
+  likes: Int!
+  comments: [Comment]!
+  createdAt: String!
+}
 
-`type Post {`
-  `id: ID!`
-  `title: String!`
-  `description: String!`
-  `videoUrl: String!`
-  `author: User!`
-  `likes: Int!`
-  `comments: [Comment]!`
-  `createdAt: String!`
-`}`
+type Comment {
+  id: ID!
+  text: String!
+  author: User!
+  post: Post!
+  createdAt: String!
+}
 
-`type Comment {`
-  `id: ID!`
-  `text: String!`
-  `author: User!`
-  `post: Post!`
-  `createdAt: String!`
-`}`
+type Query {
+  getUser(id: ID!): User
+  getPost(id: ID!): Post
+}
 
-`type Query {`
-  `getUser(id: ID!): User`
-  `getPost(id: ID!): Post`
-`}`
+type Mutation {
+  createUser(username: String!, email: String!): User
+  createPost(title: String!, description: String!, videoUrl: String!, authorId: ID!): Post
+  likePost(userId: ID!, postId: ID!): Post
+  createComment(text: String!, authorId: ID!, postId: ID!): Comment
+}
 
-`type Mutation {`
-  `createUser(username: String!, email: String!): User`
-  `createPost(title: String!, description: String!, videoUrl: String!, authorId: ID!): Post`
-  `likePost(userId: ID!, postId: ID!): Post`
-  `createComment(text: String!, authorId: ID!, postId: ID!): Comment`
-`}`
-
-`schema {`
-  `query: Query`
-  `mutation: Mutation`
-`}`
-
+schema {
+  query: Query
+  mutation: Mutation
+}
 
 
 ### In this schema:
