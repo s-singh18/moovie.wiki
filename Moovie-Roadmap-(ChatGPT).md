@@ -9,6 +9,10 @@ Use protocols like IPFS (InterPlanetary File System) or Filecoin for decentraliz
 Enable content creators to mint their own tokens, representing their brand or channel. Viewers can purchase, earn, or stake these tokens.
 Tokens can give holders perks like early access to videos, voting rights on upcoming content, or even a share of ad revenue.
 
+### Licensing and Royalties:
+
+Content creators can license their videos and when others repurpose their content decentralized hosting allows for the original creator to recieve royalties from sampled content.
+
 ### Direct Tipping & Payments:
 
 Allow viewers to send micro-payments or tips directly to creators using cryptocurrency, providing a more direct compensation model than traditional advertising.
